@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>บ้านแมว · DeskCat</title>
+<link rel="stylesheet" href="./home.css">
+<main>
+  <header>
+    <canvas id="portrait" width="80" height="80" aria-label="แมวที่เลือก"></canvas>
+    <div><h1 id="name">บ้านแมว</h1><div id="profile"></div><div id="traits"></div></div>
+    <span id="coins" class="coins"></span>
+  </header>
+  <section><details><summary>เรียกแมวด้วยเสียง</summary>
+    <p>เลือกคำแล้วกดบันทึก พูดทีละคำในห้องเงียบ บันทึกซ้ำได้คำละ 3 ตัวอย่าง จากนั้นกดเปิดฟัง ปิดหน้าบ้านแมวจะปิดไมค์ด้วย</p>
+    <select id="voice-word" aria-label="คำที่จะสอน"><option value="name">ชื่อแมว</option><option value="come">มานี่</option><option value="eat">กินข้าว</option><option value="play">เล่นไหม</option></select>
+    <button id="voice-train">บันทึกตัวอย่าง</button> <button id="voice-start">เปิดฟัง</button> <button id="voice-stop">ปิดไมค์</button>
+    <p id="voice-status" role="status">ไมค์ปิดอยู่</p>
+  </details></section>
+  <section aria-label="ดูแลแมว">
+    <div class="adopt">
+      <select id="cats" aria-label="เลือกแมว"></select>
+      <form id="adopt"><canvas id="preview" width="92" height="92" aria-label="ตัวอย่างแมวที่จะรับเลี้ยง"></canvas><label>สายพันธุ์ <select id="breed"></select></label><label>สีขน <select id="color"></select></label><input id="cat-name" maxlength="28" placeholder="ชื่อแมวตัวใหม่" required>
+        <button>รับเลี้ยง</button></form>
+    </div>
+    <p id="needs"></p>
+    <div class="actions" id="care">
+      <button hidden data-action="basicFood">รับอาหารพื้นฐานฟรี 1 มื้อ</button><button data-action="feed">เรียกมากิน</button>
+      <button data-action="play">ชวนเล่น</button>
+      <button data-action="sleep">พาเข้านอน</button>
+      <button data-action="clean">ตักทราย</button>
+      <button data-action="meow">ฟังเสียงแมว</button>
+    </div>
+  </section>
+  <section>
+    <details><summary>คะแนนและเหตุผลของแมว</summary><p id="decision"></p><ul id="scores"></ul></details></section><section><h2>ร้านและคลังของ</h2><label>แสดง <select id="shop-filter"><option value="all">ของทั้งหมด</option><option value="owned">ของที่มี</option></select></label>
+    <p>เล่นหรืองีบครบ 2 วินาที รับ 6 เหรียญได้ทุก 1 นาที เมื่อเริ่มรอบใหม่</p><p id="room-tip" hidden>เปิดเมนูไอคอนแมวแล้วเอาเครื่องหมายหน้า “แสดงเฉพาะแมว” ออก เพื่อเห็นของบนเดสก์ท็อป</p><div class="actions" id="shop"></div>
+  </section>
+  <section>
+    <h2>บันทึกชีวิต</h2>
+    <ul id="notes"></ul>
+  </section>
+  <section>
+    <details>
+      <summary>คุยกับแมว</summary>
+      <p>เมื่อกดส่ง ผู้ให้บริการที่เลือกจะได้รับข้อความ บทสนทนาล่าสุด และข้อมูลนิสัยกับกิจกรรมของแมว</p>
+      <form id="chat">
+        <label>ผู้ให้บริการ <select id="provider"></select></label><input id="api-key" type="password" autocomplete="off" hidden aria-label="API key"><input id="model" placeholder="ชื่อโมเดล" maxlength="120" required>
+        <label>วันนี้อยากให้แมวช่วยแบบไหน <select id="companion-mode"><option value="listen">ฟังฉันระบาย</option><option value="comfort">ปลอบใจฉันหน่อย</option><option value="reflect">ช่วยฉันคิด</option></select></label><textarea id="message" placeholder="พิมพ์ข้อความถึงแมว" maxlength="1000" required></textarea>
+        <button>ส่งข้อความ</button>
+      </form>
+      <p id="reply" role="status"></p>
+    </details>
+  </section>
+</main>
+<script src="./home.js"></script><script src="./voice-match.js"></script><script src="./voice.js"></script>
+</html>
+
+
+
+
+

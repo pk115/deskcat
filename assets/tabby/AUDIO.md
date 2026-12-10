@@ -1,0 +1,1 @@
+The original recording [Maullido de gata hembra joven](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg) by George Miquilena is included as `meow.ogg` under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

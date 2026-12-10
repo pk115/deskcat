@@ -1,6 +1,6 @@
 // Real audio player for the renderer; satisfies AudioManager's { play(name) } contract.
 const FILES = {
-  meow: 'meow.mp3',
+  meow: '../tabby/meow.ogg',
   beg: 'beg.mp3',
   purr: 'purr.mp3',
   snore: 'snore.mp3',

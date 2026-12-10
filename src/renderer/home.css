@@ -1,0 +1,30 @@
+:root { font: 15px/1.5 "Leelawadee UI", "Segoe UI", sans-serif; color: #3f3028; background: #f6efe3; }
+body { margin: 0; }
+main { max-width: 660px; margin: auto; padding: 22px; }
+header { display: flex; gap: 15px; align-items: center; margin-bottom: 16px; }
+h1, h2, p { margin: 0 0 8px; }
+h1 { font-size: 30px; margin: 0; }
+h2 { font-size: 19px; }
+header div { color: #634d41; }
+.portrait { width: 74px; height: 74px; flex: 0 0 auto; border-radius: 20px; background: #f2d7b3 url("../../assets/tabby/sprites.png") 0 0 / 296px 444px no-repeat; }
+.portrait[data-coat="1"] { filter: grayscale(1); }
+.portrait[data-coat="2"] { filter: saturate(.65) brightness(.74); }
+.portrait[data-coat="3"] { filter: saturate(.55) brightness(1.2); }
+.coins { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #f5deaa; font-weight: 700; white-space: nowrap; }
+section { background: #fffaf2; border: 1px solid #e8d8c4; padding: 14px; margin: 10px 0; border-radius: 15px; }
+.actions, .adopt, .adopt form { display: flex; flex-wrap: wrap; gap: 8px; }
+.adopt { margin-bottom: 9px; }
+button, input, select, textarea { font: inherit; border: 1px solid #cdb496; border-radius: 8px; padding: 6px 9px; color: inherit; }
+button { cursor: pointer; background: #f6e0c4; }
+button:hover:not(:disabled) { background: #eed3ad; }
+button:disabled { opacity: .53; cursor: default; }
+input, select, textarea { background: white; min-width: 0; }
+#chat { display: grid; align-items: start; gap: 7px; margin-top: 8px; }
+textarea { resize: vertical; }
+summary { font-weight: 700; cursor: pointer; }
+ul { margin: 0; padding-left: 20px; }
+#reply { white-space: pre-wrap; margin-top: 8px; }
+#shop { display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); margin-top:8px; }
+#shop article { display:flex; flex-direction:column; gap:4px; background:#fffaf3; padding:8px; border-radius:8px; }
+#shop article img { width:100%; height:65px; object-fit:contain; }
+#shop article button { margin-top:auto; }

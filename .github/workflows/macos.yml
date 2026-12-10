@@ -1,0 +1,36 @@
+name: Build macOS
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --runInBand
+      - name: Prepare bundled sounds
+        run: unzip -jo bundled-assets/cat-sounds.zip '*.mp3' -d assets/sounds
+      - name: Package application
+        run: npm run dist -- --platform=darwin --arch=${{ matrix.arch }} --extend-info=packaging/mac-info.plist
+      - name: Verify architecture and archive
+        run: |
+          bundle=dist/DeskCat-darwin-${{ matrix.arch }}/DeskCat.app
+          lipo -verify_arch ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }} "$bundle/Contents/MacOS/DeskCat"
+          codesign --force --deep --sign - "$bundle"
+          codesign --verify --deep --strict "$bundle"
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" DeskCat-macOS-${{ matrix.arch }}.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeskCat-macOS-${{ matrix.arch }}
+          path: DeskCat-macOS-${{ matrix.arch }}.zip
