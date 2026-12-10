@@ -26,7 +26,7 @@ jobs:
       - name: Verify architecture and archive
         run: |
           bundle=dist/DeskCat-darwin-${{ matrix.arch }}/DeskCat.app
-          lipo -verify_arch ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }} "$bundle/Contents/MacOS/DeskCat"
+          lipo "$bundle/Contents/MacOS/DeskCat" -verify_arch ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}
           codesign --force --deep --sign - "$bundle"
           codesign --verify --deep --strict "$bundle"
           ditto -c -k --sequesterRsrc --keepParent "$bundle" DeskCat-macOS-${{ matrix.arch }}.zip
