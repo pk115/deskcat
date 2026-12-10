@@ -67,10 +67,10 @@ if (!gotLock) {
   ipcMain.handle('home:read', (event) => {
     if (event.sender !== panel?.webContents) return null;
     const cat = memory.load(activeId);
+    const age = ageStage(cat.state.life);
     return {
       ...cat, catOnly: store.get('catOnly'), providers: choices, cats: memory.cats(), notes: memory.recent(cat.id), shop: SHOP,
-      stageKey: ageStage(cat.state.life?.adoptedAt ?? Date.now()).key,
-      stage: ageStage(cat.state.life?.adoptedAt ?? Date.now()).name,
+      age, stageKey: age.key, stage: age.name,
       breeds, filters: COATS.map(coat => coat.filter),
     };
   });
@@ -85,6 +85,8 @@ if (!gotLock) {
         const life = createCatLife();
         if (typeof value === 'object') {
           if (!Object.hasOwn(breeds, value.breed) || !Number.isInteger(value.color) || !breeds[value.breed].colors[value.color]) return;
+          if (value.growthMode !== undefined && !['real', 'fast'].includes(value.growthMode)) return;
+          life.growthMode = value.growthMode ?? 'real';
           life.genes.breed = value.breed;
           life.genes.coat = value.color;
         }

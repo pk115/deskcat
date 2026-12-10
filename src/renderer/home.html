@@ -8,7 +8,7 @@
 <main>
   <header>
     <canvas id="portrait" width="80" height="80" aria-label="แมวที่เลือก"></canvas>
-    <div><h1 id="name">บ้านแมว</h1><div id="profile"></div><div id="traits"></div></div>
+    <div><h1 id="name">บ้านแมว</h1><div id="profile"></div><div id="age"></div><div id="growth-clock"></div><div id="traits"></div></div>
     <span id="coins" class="coins"></span>
   </header>
   <section><details><summary>เรียกแมวด้วยเสียง</summary>
@@ -21,7 +21,7 @@
     <div class="adopt">
       <select id="cats" aria-label="เลือกแมว"></select>
       <form id="adopt"><canvas id="preview" width="92" height="92" aria-label="ตัวอย่างแมวที่จะรับเลี้ยง"></canvas><label>สายพันธุ์ <select id="breed"></select></label><label>สีขน <select id="color"></select></label><input id="cat-name" maxlength="28" placeholder="ชื่อแมวตัวใหม่" required>
-        <button>รับเลี้ยง</button></form>
+        <label>การเติบโต (เริ่มที่ 3 เดือน) <select id="growth"><option value="real">ตามเวลาจริง</option><option value="fast">1 วันจริง = 1 เดือนแมว</option></select></label><button>รับเลี้ยง</button></form>
     </div>
     <p id="needs"></p>
     <div class="actions" id="care">

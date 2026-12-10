@@ -47,7 +47,7 @@ const life = createCatLife(saved.life);
 const notes = [];
 const record = (note) => notes.push(note);
 const breed = life.genes.breed || 'tabby';
-let stage = ageStage(life.adoptedAt);
+let stage = ageStage(life);
 const catAtlas = new Image();
 function loadCatArt() {
   catAtlas.src = '../../assets/life-art/' + breed + '-' + stage.key + '.png';
@@ -210,10 +210,11 @@ function frame(now) {
   decisionTimer -= dt;
   const forcing = !!input && ['heard', 'drag-start', 'drag-end', 'feed', 'play', 'pet', 'sleep'].includes(input.type);
   if (forcing || decisionTimer <= 0) {
-    const nextStage = ageStage(life.adoptedAt, clock.getTime());
-    if (stage !== nextStage) {
-      stage = nextStage;
-      loadCatArt();
+    const nextStage = ageStage(life, clock.getTime());
+    const previousStage = stage;
+    stage = nextStage;
+    if (previousStage.key !== stage.key) loadCatArt();
+    if (previousStage.name !== stage.name) {
       record('เติบโตเป็น' + stage.name);
     }
     const m = mood.dominantMood(clock);

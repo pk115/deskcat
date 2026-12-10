@@ -1,9 +1,9 @@
 const home = window.catHome;
 const get = (id) => document.getElementById(id);
 let catalog, filters;
-function portrait(id, breed, color, age = 'kitten') {
+function portrait(id, breed, color, age = 'kitten', scale = 0.76) {
   const canvas = get(id);
-  const key = breed + '-' + color + '-' + age;
+  const key = breed + '-' + color + '-' + age + '-' + scale.toFixed(3);
   if (canvas.dataset.key === key) return;
   canvas.dataset.key = key;
   const image = new Image();
@@ -12,7 +12,7 @@ function portrait(id, breed, color, age = 'kitten') {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0,0,canvas.width,canvas.height);
     ctx.filter = breed === 'tabby' ? filters[color] : ['none', 'grayscale(1)', 'sepia(.85) saturate(1.25)'][color];
-    ctx.drawImage(image,0,0,112,112,0,0,canvas.width,canvas.height);
+    ctx.drawImage(image,0,0,112,112,canvas.width*(1-scale)/2,canvas.height*(1-scale),canvas.width*scale,canvas.height*scale);
   };
   image.src = '../../assets/life-art/' + breed + '-' + age + '.png';
 }
@@ -66,7 +66,11 @@ async function refresh() {
   const breed = life?.genes.breed || 'tabby';
   const color = life?.genes.coat ?? 0;
   get('profile').textContent = [data.stage, catalog[breed].name, catalog[breed].colors[color]].join(' · ');
-  portrait('portrait', breed, color, data.stageKey);  if (JSON.stringify(data.cats) !== listKey) {
+  const { months, days, mode, scale } = data.age;
+  const age = [months >= 12 && Math.floor(months / 12) + ' ปี', months % 12 > 0 && months % 12 + ' เดือน'].filter(Boolean).join(' ');
+  get('age').textContent = 'อายุ ' + age + ' · อยู่ด้วยกัน ' + (days ? days + ' วัน' : 'ไม่ถึง 1 วัน');
+  get('growth-clock').textContent = { real:'เติบโตตามเวลาจริง', fast:'1 วันจริง = 1 เดือนแมว', legacy:'จังหวะเติบโตเดิม (เซฟก่อนอัปเดต)' }[mode];
+  portrait('portrait', breed, color, data.stageKey, scale);  if (JSON.stringify(data.cats) !== listKey) {
     listKey = JSON.stringify(data.cats);
     get('cats').replaceChildren(...data.cats.map((cat) => new Option(cat.name, cat.id)));
   }
@@ -128,7 +132,7 @@ get('cats').onchange = () => {
 };
 get('adopt').onsubmit = async (event) => {
   event.preventDefault();
-  await home.action('adopt', {name:get('cat-name').value, breed:get('breed').value, color:Number(get('color').value)});
+  await home.action('adopt', {name:get('cat-name').value, breed:get('breed').value, color:Number(get('color').value), growthMode:get('growth').value});
   get('reply').textContent = '';
   get('cat-name').value = '';
   await refresh();

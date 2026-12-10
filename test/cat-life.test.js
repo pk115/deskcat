@@ -6,8 +6,8 @@ const { openMemory } = require('../src/main/cat-memory');
 
 test('growth follows adoption time and upgrades can only be purchased once', () => {
   const day = 86400000;
-  expect([0, 2, 7, 30].map((days) => ageStage(0, day * days).name))
-    .toEqual(['ลูกแมว', 'แมววัยรุ่น', 'แมวโต', 'แมวสูงวัย']);
+  expect([0, 2, 7, 30].map((days) => ageStage({adoptedAt:0}, day * days).name))
+    .toEqual(['ลูกแมว', 'แมววัยรุ่น', 'แมวโตวัยหนุ่มสาว', 'แมวสูงวัย']);
   const life = createCatLife({}, () => 0.5);
   expect(buy(life, 'toy')).toBe(true);
   expect(buy(life, 'toy')).toBe(false);
@@ -50,4 +50,16 @@ test('legacy items remain usable and unequipping survives reopening', () => {
     coins: 2, items: { house: true, spaceHouse: true, rug: true }, equipped: { rug: 'rug' },
   });
   expect(createCatLife(life).equipped.house).toBeUndefined();
+});
+
+test('calendar and accelerated clocks grow smoothly and use elapsed wall time on reopening', () => {
+  const start = Date.UTC(2024,0,31);
+  const life = {adoptedAt:start,growthMode:'real'};
+  expect(ageStage(life,Date.UTC(2024,1,28)).months).toBe(3);
+  expect(ageStage(life,Date.UTC(2024,1,29)).months).toBe(4);
+  const fast = createCatLife({...life,growthMode:'fast'});
+  const day=86400000;
+  expect(ageStage(fast,start+day/2).scale).toBeGreaterThan(ageStage(fast,start).scale);
+  expect(ageStage(createCatLife(fast),start+9*day)).toMatchObject({key:'adult',days:9,months:12,scale:1});
+  expect(ageStage(life,start+9*day)).toMatchObject({key:'kitten',days:9,months:3});
 });
